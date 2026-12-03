@@ -4,7 +4,7 @@ const emptyMessage = document.querySelector("#empty-message");
 const courseSelect = document.querySelector("#filter-course");
 const sortSelect = document.querySelector("#sort-by");
  
-let records = [...sampleData];          // a copy, so sampleData never changes
+let records = loadRecords() ?? [...sampleData]; // saved data, or a copy of the sample        // a copy, so sampleData never changes
 const view = { course: "all", sort: "newest" };
 
 
@@ -154,10 +154,10 @@ form.addEventListener("submit", (event) => {
     total: Number(data.total),
     date: data.date,
   });
- 
+ saveRecords(records);
   form.reset();
   formMessage.textContent = "Record added.";
-  render();
+  render();;
 });
  
  
