@@ -61,3 +61,19 @@ Storage and security
 1.Why did the hostile record not appear?  Because the `isValidRecord` function in `loadRecords()` checks the data types and rejects anything that doesn't match the expected format, so the malicious string was filtered out.
 2.Which two defences protected you? Validating the data when loading it (in `storage.js`) and using `textContent` instead of `innerHTML` when drawing the table (in `app.js`).
 3.Why is validating on the client alone not enough?** Because a user can easily bypass client-side validation using DevTools or by sending requests directly to the server, so the server must also validate all data.
+
+
+
+
+Bug Log (Task 7)
+
+1. Assignment instead of Comparison: Used `=` instead of `===` inside an `if` statement. This causes the condition to always be true because it assigns a value rather than comparing. Fix: Changed `if (x = 5)` to `if (x === 5)`.
+2. String vs Number Addition: Added a string and a number together (e.g., `"10" + 5`), resulting in string concatenation (`"105"`) instead of mathematical addition. Fix: Converted the string to a number using `Number()` or `parseInt()` before adding.
+3. Arrow Function `this`:Used an arrow function for an object method, causing `this` to be `undefined` because arrow functions do not have their own `this` context. Fix: Changed the arrow function to a regular short method: `read() { return this.label; }`.
+4. Sorting without a Comparator:Used `.sort()` on an array of numbers without providing a comparison function, which sorts them as strings (alphabetically, e.g., `10` comes before `2`). Fix: Added a comparator function: `.sort((a, b) => a - b)`.
+5. Off-by-One Error:A `for` loop used `<=` instead of `<` when looping through an array, causing it to go one step too far and return `undefined`. Fix: Changed `i <= arr.length` to `i < arr.length`.
+6. Mutating the Original Array:Applied `.sort()` or `.reverse()` directly to the original data array, which changed the source data unexpectedly. Fix: Created a copy first using the spread operator: `[...arr].sort()`.
+7. Falsy Zero (`||` vs `??`):Used the logical OR (`||`) operator to set a default value. If the real value is `0`, it incorrectly falls back to the default. Fix: Used the nullish coalescing operator (`??`), which only falls back if the value is `null` or `undefined`.
+8. Missing `return`: A function performed a calculation but forgot the `return` keyword, causing the function to output `undefined` instead of the result. Fix:Added `return` before the calculation.
+9. Unhandled JSON Parse: Used `JSON.parse()` on a string without a `try...catch` block. If the text is malformed, it throws a `SyntaxError` and crashes the entire script. Fix: Wrapped the `JSON.parse()` call in a `try...catch` block.
+10. Using `innerHTML` for User Input: Inserted user-provided text into the page using `innerHTML`, which allows malicious HTML/scripts to execute (XSS). Fix: Used `textContent` instead, which treats the input as plain text and displays it safely.
