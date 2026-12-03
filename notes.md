@@ -31,3 +31,6 @@ Use `??` when `0` or `""` (empty string) are valid values you want to keep. `||`
 
 5. How do JSON.stringify and JSON.parse solve the localStorage issue?
 localStorage can only save text, so `JSON.stringify` turns your objects into a text string to save, and `JSON.parse` turns that text back into real JavaScript objects when you load it.
+
+
+[...records] makes a copy so that the .sort() method rearranges the copy instead of accidentally scrambling the original data array.
