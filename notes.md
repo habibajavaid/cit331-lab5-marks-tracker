@@ -42,3 +42,7 @@ localStorage can only save text, so `JSON.stringify` turns your objects into a t
 "Use a course code like CIT331 (3 or 4 letters, then 3 digits)."
 "Total marks must be a whole number from 1 to 200."
 {obtained: "Marks obtained cannot be more than the total."}
+
+
+
+Step 5.5. Test the whole feature
