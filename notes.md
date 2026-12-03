@@ -12,3 +12,6 @@
 
 Uncaught ReferenceError: Cannot access 'isPass' before initialization
     at playground.js:7:13
+
+
+    (read) should be written as a short method instead of an arrow function because arrow functions do not have their own (this) binding; using a regular method ensures (this) correctly refers to the (broken) object so (this.label) returns "arrow".
