@@ -46,3 +46,8 @@ localStorage can only save text, so `JSON.stringify` turns your objects into a t
 
 
 Step 5.5. Test the whole feature
+
+
+Validation
+
+The `^` and `$` anchors are important because they force the regex to match the entire string from start to finish; without the `^`, the pattern would match `123CIT331` because it just finds `CIT331` at the end of the string.
