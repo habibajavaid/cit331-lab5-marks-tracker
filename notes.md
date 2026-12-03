@@ -34,3 +34,11 @@ localStorage can only save text, so `JSON.stringify` turns your objects into a t
 
 
 [...records] makes a copy so that the .sort() method rearranges the copy instead of accidentally scrambling the original data array.
+
+
+
+
+""
+"Use a course code like CIT331 (3 or 4 letters, then 3 digits)."
+"Total marks must be a whole number from 1 to 200."
+{obtained: "Marks obtained cannot be more than the total."}
