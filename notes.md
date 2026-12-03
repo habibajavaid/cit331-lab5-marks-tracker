@@ -13,5 +13,21 @@
 Uncaught ReferenceError: Cannot access 'isPass' before initialization
     at playground.js:7:13
 
+ (read) should be written as a short method instead of an arrow function because arrow functions do not have their own (this) binding; using a regular method ensures (this) correctly refers to the (broken) object so (this.label) returns "arrow".
 
-    (read) should be written as a short method instead of an arrow function because arrow functions do not have their own (this) binding; using a regular method ensures (this) correctly refers to the (broken) object so (this.label) returns "arrow".
+Objects and JSON (Task 2)
+
+1. Why did only G3 change the original object?
+Because G2 used the spread operator `{ ...record }` which makes a brand new copy, so changing the copy didn't affect the original. G3 just created a second reference (`same = record`) to the exact same object, so changing `same` also changed `record`.
+
+2. Why is F2 undefined, and how would you fix it?
+`read` is an arrow function, and arrow functions don't have their own `this`. To fix it, change it to a normal method: `read() { return this.label; }`.
+
+3. When is ?? better than || ?
+Use `??` when `0` or `""` (empty string) are valid values you want to keep. `||` treats `0` as false and replaces it, but `??` only falls back if the value is `null` or `undefined`. 
+
+4. Which error name did JSON.parse produce for single-quoted text?
+`SyntaxError` (because JSON strictly requires double quotes).
+
+5. How do JSON.stringify and JSON.parse solve the localStorage issue?
+localStorage can only save text, so `JSON.stringify` turns your objects into a text string to save, and `JSON.parse` turns that text back into real JavaScript objects when you load it.
