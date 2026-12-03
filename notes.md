@@ -53,3 +53,11 @@ Validation
 The `^` and `$` anchors are important because they force the regex to match the entire string from start to finish; without the `^`, the pattern would match `123CIT331` because it just finds `CIT331` at the end of the string.
 
 Step 6.5. Test the whole feature
+
+
+
+Storage and security
+
+1.Why did the hostile record not appear?  Because the `isValidRecord` function in `loadRecords()` checks the data types and rejects anything that doesn't match the expected format, so the malicious string was filtered out.
+2.Which two defences protected you? Validating the data when loading it (in `storage.js`) and using `textContent` instead of `innerHTML` when drawing the table (in `app.js`).
+3.Why is validating on the client alone not enough?** Because a user can easily bypass client-side validation using DevTools or by sending requests directly to the server, so the server must also validate all data.
